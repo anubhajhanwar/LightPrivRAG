@@ -1,0 +1,44 @@
+LIGHTPRIVRAG — FINAL RESULTS SUMMARY
+======================================
+Date: May 2026
+Device: MacBook M5, 16GB RAM, CPU only
+
+MAIN RESULT — EPSILON SWEEP (100K docs):
+eps=0.1  NDCG=0.680  lat=2.29ms  Very Strong privacy
+eps=0.5  NDCG=0.680  lat=2.17ms  Strong privacy
+eps=1.0  NDCG=0.680  lat=2.16ms  Good privacy
+eps=2.0  NDCG=0.682  lat=2.16ms  Moderate
+eps=5.0  NDCG=0.736  lat=2.15ms  Moderate
+eps=10.0 NDCG=0.841  lat=2.18ms  Weak privacy
+Baseline NDCG=0.885  lat=2.28ms  No privacy
+vs PIR-RAG: 8000x faster (2.09ms vs 16,840ms)
+
+ENCRYPTION COMPARISON (100K docs):
+ADCPE (ours)     : 97.2% preservation, 0.0044ms — BEST
+Random Projection: 82.2% preservation, 0.0056ms
+Gaussian Noise   : 82.6% preservation, 0.0040ms
+
+ADCPE REALISTIC EVALUATION:
+Random triplet test  : 68.7% (standard but flawed methodology)
+Realistic NN test    : 100%  (correct methodology for retrieval)
+Top-10 overlap       : 54.45% (45.55% privacy protection)
+
+ABLATION STUDY (100K docs):
+No Privacy (Baseline)   : NDCG=0.8854, lat=2.28ms
+DP Noise Only (eps=5)   : NDCG=0.7359, lat=2.15ms
+ADCPE Only              : NDCG=0.7400, lat=2.10ms
+DP + ADCPE (Full System): NDCG=0.7359, lat=2.09ms
+
+EMBEDDING MODEL COMPARISON (100K docs):
+MiniLM-L6-v2 (current) : NDCG=0.9091, dim=384, lat=2.23ms
+MPNet-base-v2           : NDCG=0.9174, dim=768, lat=4.38ms
+Para-MiniLM-L12-v2      : NDCG=0.9035, dim=384, lat=2.23ms
+ADCPE preservation: 100% realistic on all models
+
+VEC2TEXT ATTACK:
+Cosine similarity reduction: 2.29%
+Top-10 privacy protection  : 45.55%
+Note: Full neural Vec2Text = future work
+
+AES-256: 0.010ms/doc, Match=True
+ADCPE  : 0.005ms/doc

@@ -1,0 +1,37 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+venv311/
+
+# VS Code settings
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Secret keys
+*.key
+
+# Large generated files
+embeddings/
+results/*.npy
+data/*.npy
+
+# Keep figures
+!results/figures/
+!results/figures/*.png
+
+# Keep qrels if needed
+!data/qrels.dev.small.tsv
